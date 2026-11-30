@@ -1,0 +1,14 @@
+{
+  "display_name": "Companion Screen",
+  "native_size": [1920, 1200],
+  "host_name": "Companion Mac",
+  "network_interface": "REPLACE_WITH_INTERFACE",
+  "sender_ipv4": "192.0.2.10",
+  "receiver_ssh_host": "companion-receiver",
+  "receiver_command": ".local/share/acer-screen/acer-screenctl",
+  "known_hosts": "~/.ssh/known_hosts",
+  "sunshine_app": "/Applications/Sunshine.app",
+  "betterdisplay_app": "/Applications/BetterDisplay.app",
+  "betterdisplay_cli": "betterdisplaycli",
+  "bitrate_kbps": 10000
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+base="$HOME/.local/share/acer-screen"
+state="$HOME/.local/state/acer-screen"
+umask 077
+mkdir -p "$state"
+export XAUTHORITY="$state/Xauthority"
+touch "$XAUTHORITY"
+mcookie | xargs -I '{}' xauth -q add :0 . '{}'
+exec /usr/bin/xinit /usr/bin/dbus-run-session "$base/session" -- /usr/lib/xorg/Xorg :0 vt7 -keeptty -nolisten tcp -auth "$XAUTHORITY"

@@ -1,0 +1,5 @@
+{
+  "idle_seconds": 300,
+  "mac": {"host": "", "app": "Desktop", "fps": 30},
+  "win": {"host": "", "app": "Desktop", "fps": 30}
+}

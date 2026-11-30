@@ -1,0 +1,25 @@
+services:
+  dns:
+    image: ghcr.io/pi-hole/pihole:2026.11.0
+    restart: unless-stopped
+    ports:
+      - "${DNS_LAN_IP:?Set DNS_LAN_IP in .env}:53:53/udp"
+      - "${DNS_LAN_IP:?Set DNS_LAN_IP in .env}:53:53/tcp"
+      - "127.0.0.1:8181:80/tcp"
+    environment:
+      TZ: ${TZ:-Asia/Shanghai}
+      FTLCONF_dns_upstreams: ${DNS_UPSTREAMS:?Set DNS_UPSTREAMS in .env}
+      FTLCONF_dns_listeningMode: ALL
+      FTLCONF_webserver_port: '80'
+      FTLCONF_dhcp_active: 'false'
+      FTLCONF_ntp_ipv4_active: 'false'
+      FTLCONF_ntp_ipv6_active: 'false'
+      FTLCONF_ntp_sync_active: 'false'
+      WEBPASSWORD_FILE: web_password
+    secrets:
+      - web_password
+    volumes:
+      - ./state/pihole:/etc/pihole
+secrets:
+  web_password:
+    file: ./secrets/web_password

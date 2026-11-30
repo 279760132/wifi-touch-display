@@ -1,0 +1,14 @@
+[Unit]
+Description=Local network DNS filter (Pi-hole in Podman)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/podman start --attach lan-pihole
+ExecStop=/usr/bin/podman stop --time 12 lan-pihole
+Restart=always
+RestartSec=5
+TimeoutStopSec=25
+
+[Install]
+WantedBy=multi-user.target

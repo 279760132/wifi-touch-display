@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+import json
+import os
+from pathlib import Path
+import socket
+import sys
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in {"status", "connect-mac", "disconnect-mac"}:
+        print(json.dumps({"ok": False, "error": "invalid-command"}))
+        return 2
+    path = Path("/run/user") / str(os.getuid()) / "acer-screen-control.sock"
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
+            client.settimeout(8)
+            client.connect(str(path))
+            client.sendall(sys.argv[1].encode())
+            reply = json.loads(client.recv(2048))
+    except (ValueError, OSError):
+        reply = {"ok": False, "error": "receiver-unavailable"}
+    print(json.dumps(reply, separators=(",", ":")))
+    return 0 if reply.get("ok") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <theme><keepBorder>no</keepBorder></theme>
+  <focus><focusNew>yes</focusNew></focus>
+  <desktops><number>1</number></desktops>
+  <applications>
+    <application class="*oonlight*"><decor>no</decor></application>
+  </applications>
+</openbox_config>

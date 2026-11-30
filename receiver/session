@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+base="$HOME/.local/share/acer-screen"
+xset s off
+xset +dpms
+xset dpms 0 0 0
+xsetroot -solid '#15202b'
+openbox --config-file "$base/openbox.xml" &
+exec python3 "$base/receiver.py"

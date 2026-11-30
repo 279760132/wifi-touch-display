@@ -1,0 +1,5 @@
+#!/bin/sh
+if [ -n "${ACER_INSTANCE_FD:-}" ]; then
+    exec /usr/bin/flatpak run --user --die-with-parent --instance-id-fd="$ACER_INSTANCE_FD" com.moonlight_stream.Moonlight "$@"
+fi
+exec /usr/bin/flatpak run --user --die-with-parent com.moonlight_stream.Moonlight "$@"
